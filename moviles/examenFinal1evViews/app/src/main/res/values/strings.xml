@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">examenFinal1evViews</string>
+    <string name="titulo">Gestión de libros</string>
+    <string name="añadir">Añadir nuevo libro:</string>
+    <string name="borrarBtn">Borrar persona seleccionada</string>
+    <string name="addBtn">Añadir libro</string>
+    <string name="persona_activa">Persona activa</string>
+    <string name="autorField">Autor</string>
+    <string name="tituloField">Titulo</string>
+    <string name="labelLista">Lista de libros (0)</string>
+</resources>
