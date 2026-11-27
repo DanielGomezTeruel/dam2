@@ -68,8 +68,6 @@ class MainActivity : ComponentActivity() {
         setContent {
             AppTheme {
                 MainPantalla()
-
-
             }
         }
     }
