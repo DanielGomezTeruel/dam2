@@ -1,4 +1,4 @@
-package com.example.practicaparacompose1.ui
+package com.example.practicaparacompose1.ui.main
 
 import com.example.practicaparacompose1.domain.model.Libro
 import com.example.practicaparacompose1.domain.model.Persona

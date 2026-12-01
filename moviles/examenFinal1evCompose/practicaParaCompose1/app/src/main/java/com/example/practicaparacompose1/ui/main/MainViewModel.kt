@@ -1,4 +1,4 @@
-package com.example.practicaparacompose1.ui
+package com.example.practicaparacompose1.ui.main
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
