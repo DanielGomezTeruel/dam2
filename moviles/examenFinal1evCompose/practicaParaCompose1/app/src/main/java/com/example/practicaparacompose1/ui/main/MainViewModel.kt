@@ -97,19 +97,36 @@ class MainViewModel(
     }
 
     fun handleSelectPersona(persona: Persona) {
+        if(state.value.personaSeleccionada != persona){
         _state.update {
             it.copy(
                 personaSeleccionada = persona,
                 libroSeleccionado = null,
             )
         }
+        }else{
+            _state.update {
+                it.copy(
+                    personaSeleccionada = null,
+                    libroSeleccionado = null,
+                )
+            }
+        }
     }
 
     fun handleSelectLibro(libro: Libro) {
-        _state.update {
-            it.copy(
-                libroSeleccionado = libro,
-            )
+        if(state.value.libroSeleccionado != libro) {
+            _state.update {
+                it.copy(
+                    libroSeleccionado = libro,
+                )
+            }
+        }else{
+            _state.update {
+                it.copy(
+                    libroSeleccionado = null,
+                )
+            }
         }
     }
 

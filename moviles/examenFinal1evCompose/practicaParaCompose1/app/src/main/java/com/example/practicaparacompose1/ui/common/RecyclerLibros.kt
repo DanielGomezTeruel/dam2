@@ -54,7 +54,7 @@ fun RecyclerLibros(
 
                 ItemLibro(
                     libro = libro,
-                    isSelected = libro == libroSeleccionado,
+                    isSelected = libro.titulo == libroSeleccionado?.titulo&&libro.autor == libroSeleccionado.autor&&libro.genero == libroSeleccionado.genero,
                     onSelectLibro = onSelectLibro,
                     onDeleteLibro = onDeleteLibro,
                     onChangeLeido = onChangeLeido,
