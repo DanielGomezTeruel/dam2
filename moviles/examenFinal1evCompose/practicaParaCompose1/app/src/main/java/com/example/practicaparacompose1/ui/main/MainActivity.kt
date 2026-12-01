@@ -13,14 +13,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,11 +27,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.practicaparacompose1.R
@@ -45,12 +42,12 @@ import com.example.practicaparacompose1.ui.common.FormularioLibro
 import com.example.practicaparacompose1.ui.common.RecyclerLibros
 import com.example.practicaparacompose1.ui.common.RecyclerPersonas
 import com.example.practicaparacompose1.ui.theme.AppTheme
-import com.example.practicaparacompose1.ui.theme.errorLight
 import com.example.practicaparacompose1.ui.theme.primaryDark
 import com.example.practicaparacompose1.ui.theme.primaryLight
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
-
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,8 +55,6 @@ class MainActivity : ComponentActivity() {
         setContent {
             AppTheme {
                 MainPantalla()
-
-
             }
         }
     }
@@ -67,15 +62,8 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainPantalla(
-    viewModel: MainViewModel = viewModel(
-        factory = MainViewModelFactory(
-            AppModule.addLibroUseCase,
-            AppModule.cargarPersonasUseCase,
-            AppModule.deleteLibroUseCase,
-            AppModule.deletePersonaUseCase,
-            AppModule.changeLeidoUseCase,
-        ),
-    )
+    viewModel: MainViewModel = hiltViewModel(),
+
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -115,7 +103,7 @@ fun MainPantallaContent(
     onChangeLibro: (Libro) -> Unit,
     onAddLibro: () -> Unit,
     onChangeLeido: (Libro, Boolean) -> Unit,
-    ) {
+) {
 
     Scaffold(
         snackbarHost = {
@@ -149,9 +137,11 @@ fun MainPantallaContent(
                     color = Color.White,
                 )
             }
-            Column(Modifier
-                .fillMaxSize()
-                .weight(0.2F)) {
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .weight(0.2F)
+            ) {
                 Row(
                     modifier = Modifier.weight(0.25F),
                     verticalAlignment = Alignment.CenterVertically
@@ -177,7 +167,9 @@ fun MainPantallaContent(
                             Icon(
                                 painter = painterResource(id = R.drawable.baseline_school_24),
                                 contentDescription = "GestionAlumnosIcon",
-                                modifier = Modifier.size(16.dp).weight(0.3F),
+                                modifier = Modifier
+                                    .size(16.dp)
+                                    .weight(0.3F),
                                 tint = primaryDark,
                             )
                             Text(
@@ -189,9 +181,11 @@ fun MainPantallaContent(
                         }
                     }
                 }
-                Row(Modifier
-                    .fillMaxSize()
-                    .weight(0.65F)) {
+                Row(
+                    Modifier
+                        .fillMaxSize()
+                        .weight(0.65F)
+                ) {
                     RecyclerPersonas(
                         personas = state.personas,
                         personaSeleccionada = state.personaSeleccionada,
@@ -224,7 +218,7 @@ fun MainPantallaContent(
                     state = state,
                     onChangeLibro = onChangeLibro,
                     onAddLibro = onAddLibro,
-                    )
+                )
 
             }
         }

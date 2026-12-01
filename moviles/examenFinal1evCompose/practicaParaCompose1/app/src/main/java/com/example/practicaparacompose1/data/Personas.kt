@@ -1,7 +1,6 @@
 package com.example.practicaparacompose1.data
 
 
-import androidx.room.util.copy
 import com.example.practicaparacompose1.domain.model.Libro
 import com.example.practicaparacompose1.domain.model.Persona
 

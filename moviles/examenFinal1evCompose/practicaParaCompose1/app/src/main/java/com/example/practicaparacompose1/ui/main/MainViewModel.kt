@@ -9,14 +9,16 @@ import com.example.practicaparacompose1.domain.useCases.CargarPersonasUseCase
 import com.example.practicaparacompose1.domain.useCases.ChangeLeidoUseCase
 import com.example.practicaparacompose1.domain.useCases.DeleteLibroUseCase
 import com.example.practicaparacompose1.domain.useCases.DeletePersonaUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import javax.inject.Inject
 import kotlin.collections.listOf
 
-
-class MainViewModel(
+@HiltViewModel
+class MainViewModel @Inject constructor(
     private val addLibroUseCase: AddLibroUseCase,
     private val cargarPersonasUseCase: CargarPersonasUseCase,
     private val deleteLibroUseCase: DeleteLibroUseCase,
