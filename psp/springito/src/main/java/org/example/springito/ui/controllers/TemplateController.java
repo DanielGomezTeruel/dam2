@@ -1,4 +1,4 @@
-package org.example.springito.ui;
+package org.example.springito.ui.controllers;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
