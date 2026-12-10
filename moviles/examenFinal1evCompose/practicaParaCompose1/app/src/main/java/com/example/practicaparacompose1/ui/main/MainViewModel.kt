@@ -2,8 +2,8 @@ package com.example.practicaparacompose1.ui.main
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.example.practicaparacompose1.domain.model.Libro
-import com.example.practicaparacompose1.domain.model.Persona
+import com.example.practicaparacompose1.domain.model.examenModels.Libro
+import com.example.practicaparacompose1.domain.model.examenModels.Persona
 import com.example.practicaparacompose1.domain.useCases.AddLibroUseCase
 import com.example.practicaparacompose1.domain.useCases.CargarPersonasUseCase
 import com.example.practicaparacompose1.domain.useCases.ChangeLeidoUseCase

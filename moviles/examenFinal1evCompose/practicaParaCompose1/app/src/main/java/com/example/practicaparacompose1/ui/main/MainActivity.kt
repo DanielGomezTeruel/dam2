@@ -33,11 +33,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.practicaparacompose1.R
-import com.example.practicaparacompose1.di.AppModule
-import com.example.practicaparacompose1.domain.model.Libro
-import com.example.practicaparacompose1.domain.model.Persona
+import com.example.practicaparacompose1.domain.model.examenModels.Libro
+import com.example.practicaparacompose1.domain.model.examenModels.Persona
 import com.example.practicaparacompose1.ui.common.FormularioLibro
 import com.example.practicaparacompose1.ui.common.RecyclerLibros
 import com.example.practicaparacompose1.ui.common.RecyclerPersonas

@@ -1,8 +1,7 @@
-package com.example.practicaparacompose1.data
+package com.example.practicaparacompose1.data.repositories
 
-
-import com.example.practicaparacompose1.domain.model.Libro
-import com.example.practicaparacompose1.domain.model.Persona
+import com.example.practicaparacompose1.domain.model.examenModels.Libro
+import com.example.practicaparacompose1.domain.model.examenModels.Persona
 
 object Personas {
     private var personas = listOf(
@@ -41,7 +40,8 @@ object Personas {
                     leido = true,
                 ),
             ),
-        ), Persona(
+        ),
+        Persona(
             id = 2,
             nombre = "Marco",
             libros = listOf(
@@ -76,7 +76,8 @@ object Personas {
                     leido = true,
                 ),
             ),
-        ), Persona(
+        ),
+        Persona(
             id = 3,
             nombre = "Sofía",
             libros = listOf(
@@ -110,7 +111,7 @@ object Personas {
                     genero = "Aventura",
                     leido = true,
                 ),
-                )
+            )
         ),
         Persona(
             id = 4,
@@ -147,7 +148,8 @@ object Personas {
                     leido = true,
                 ),
             )
-        ), Persona(
+        ),
+        Persona(
             id = 5,
             nombre = "Elena",
             libros = listOf(

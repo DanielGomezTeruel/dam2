@@ -15,7 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.practicaparacompose1.domain.model.Persona
+import com.example.practicaparacompose1.domain.model.examenModels.Persona
 import com.example.practicaparacompose1.ui.theme.primaryDark
 import com.example.practicaparacompose1.ui.theme.primaryLight
 

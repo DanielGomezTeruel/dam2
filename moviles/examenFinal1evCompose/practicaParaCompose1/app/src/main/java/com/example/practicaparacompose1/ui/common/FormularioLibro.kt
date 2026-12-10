@@ -19,7 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.practicaparacompose1.R
-import com.example.practicaparacompose1.domain.model.Libro
+import com.example.practicaparacompose1.domain.model.examenModels.Libro
 import com.example.practicaparacompose1.ui.main.MainState
 import com.example.practicaparacompose1.ui.theme.errorLight
 import com.example.practicaparacompose1.ui.theme.primaryDark

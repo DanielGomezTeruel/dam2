@@ -1,7 +1,7 @@
 package com.example.practicaparacompose1.ui.main
 
-import com.example.practicaparacompose1.domain.model.Libro
-import com.example.practicaparacompose1.domain.model.Persona
+import com.example.practicaparacompose1.domain.model.examenModels.Libro
+import com.example.practicaparacompose1.domain.model.examenModels.Persona
 
 
 data class MainState(
