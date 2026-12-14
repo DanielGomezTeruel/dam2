@@ -1,10 +1,10 @@
 package org.example.springito.domain.model;
 
 
-public record Cosa(int id, String nombre) {
+public record Cosa(Long id, String nombre, String nombreHash) {
 
     public Cosa() {
-        this(0, null);
+        this(0L, null, null);
     }
 
 }

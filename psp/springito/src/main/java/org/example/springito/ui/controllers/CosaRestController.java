@@ -32,7 +32,7 @@ public class CosaRestController {
         return getAllCosasUseCase.getAll();
     }
     @GetMapping("/{id}")
-    public ResponseEntity<Cosa> getCosaById(@PathVariable int id){
+    public ResponseEntity<Cosa> getCosaById(@PathVariable Long id){
         Optional<Cosa> resultado = getCosaByIdUseCase.getCosaById(id);
         return resultado.map(cosa -> new ResponseEntity<>(cosa, HttpStatus.OK)).orElseGet(() -> new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
@@ -40,7 +40,7 @@ public class CosaRestController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Cosa addCosa(@RequestBody CosaDTO cosa){
-        return addCosaUseCase.newCosa(new Cosa(0, cosa.nombre()));
+        return addCosaUseCase.newCosa(new Cosa(0L, cosa.nombre(), null));
     }
 
 }
