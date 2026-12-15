@@ -5,6 +5,7 @@ import org.example.springito.domain.model.Cosa;
 import org.example.springito.domain.usecases.cosa.AddCosaUseCase;
 import org.example.springito.domain.usecases.cosa.GetAllCosasUseCase;
 import org.example.springito.domain.usecases.cosa.GetCosaByIdUseCase;
+import org.example.springito.ui.interceptors.RequiresAuth;
 import org.example.springito.ui.model.CosaDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,6 +38,8 @@ public class CosaRestController {
         return resultado.map(cosa -> new ResponseEntity<>(cosa, HttpStatus.OK)).orElseGet(() -> new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
 
+
+    @RequiresAuth
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Cosa addCosa(@RequestBody CosaDTO cosa){
