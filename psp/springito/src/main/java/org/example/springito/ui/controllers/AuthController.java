@@ -6,6 +6,7 @@ import org.example.springito.data.mappers.UsuarioMapper;
 import org.example.springito.domain.model.Usuario;
 import org.example.springito.domain.usecases.auth.LoginUseCase;
 import org.example.springito.domain.usecases.auth.RegisterUseCase;
+import org.example.springito.domain.usecases.auth.SendCodeUseCase;
 import org.example.springito.domain.usecases.auth.UserExistsByUsernameUseCase;
 import org.example.springito.ui.model.LoginRequest;
 import org.example.springito.ui.model.RegistroRequest;
@@ -18,6 +19,7 @@ import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.SecureRandom;
 import java.util.*;
 
 
@@ -32,33 +34,19 @@ public class AuthController {
     private final UsuarioMapper usuarioMapper;
     private final JavaMailSender mailSender;
     private static final Logger log = LoggerFactory.getLogger(AuthController.class);
+    private final SendCodeUseCase sendCodeUseCase;
 
 
-    public AuthController(LoginUseCase loginUseCase, RegisterUseCase registerUseCase, UserExistsByUsernameUseCase userExistsByUsernameUseCase, PasswordEncoder encoder, UsuarioMapper usuarioMapper, JavaMailSender mailSender) {
+    public AuthController(LoginUseCase loginUseCase, RegisterUseCase registerUseCase, UserExistsByUsernameUseCase userExistsByUsernameUseCase, PasswordEncoder encoder, UsuarioMapper usuarioMapper, JavaMailSender mailSender, SendCodeUseCase sendCodeUseCase) {
         this.loginUseCase = loginUseCase;
         this.registerUseCase = registerUseCase;
         this.userExistsByUsernameUseCase = userExistsByUsernameUseCase;
         this.encoder = encoder;
         this.usuarioMapper = usuarioMapper;
         this.mailSender = mailSender;
+        this.sendCodeUseCase = sendCodeUseCase;
     }
 
-    @GetMapping("/testMail")
-    public void testMail(){
-        try
-        {
-            MimeMessage mensaje = mailSender.createMimeMessage();
-            MimeMessageHelper helper = new MimeMessageHelper(mensaje, true, "UTF-8");
-
-            helper.setTo("example@gmail.com");
-            helper.setSubject("Activación de cuenta - Sistema");
-            helper.setText("hola estoy probando mailhog", false);
-            mailSender.send(mensaje);
-        } catch (Exception e) {
-            log.error("Error al enviar correo a {}", "destinatario", e);
-            System.err.println("Error al enviar correo: " + e.getMessage());
-        }
-    }
 
     @PostMapping("/login")
     public ResponseEntity<?> login (@RequestBody LoginRequest request, HttpSession session){
@@ -89,18 +77,26 @@ public class AuthController {
 
         String hashedPassword = encoder.encode(request.password());
 
+
+        SecureRandom sr =  new SecureRandom();
+        byte [] secure = new byte[16];
+        sr.nextBytes(secure);
+        String codigoActivacionSecure = new String(Base64.getUrlEncoder().encode(secure));
+
         Usuario nuevoUsuario = new Usuario(
                 null,
                 request.username(),
                 hashedPassword,
                 request.email(),
                 request.name(),
-                "",
+                codigoActivacionSecure,
                 false
         );
 
+        sendCodeUseCase.enviarEmailActivacion(nuevoUsuario.email(), nuevoUsuario.name(), nuevoUsuario.codigoActivacion());
 
         Usuario usuarioGuardado = usuarioMapper.toModel(registerUseCase.registerUsuario(usuarioMapper.toEntity(nuevoUsuario)));
+
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(Map.of(

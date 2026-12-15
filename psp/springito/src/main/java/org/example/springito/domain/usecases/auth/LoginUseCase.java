@@ -26,7 +26,7 @@ public class LoginUseCase {
         Optional<UsuarioEntity> usuario = usuarioRepository.findByUsername(username);
 
 
-        if (usuario.isPresent() && passwordEncoder.matches(password, usuario.get().getPassword())) {
+        if (usuario.isPresent()&&usuario.get().getActivado()&& passwordEncoder.matches(password, usuario.get().getPassword())) {
             session.setAttribute("usuario", usuario);
             return Optional.ofNullable(usuarioMapper.toModel(usuario.get()));
         }
