@@ -4,11 +4,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.example.practicaparacompose1.domain.model.examenModels.Libro
 import com.example.practicaparacompose1.domain.model.examenModels.Persona
-import com.example.practicaparacompose1.domain.useCases.AddLibroUseCase
-import com.example.practicaparacompose1.domain.useCases.CargarPersonasUseCase
-import com.example.practicaparacompose1.domain.useCases.ChangeLeidoUseCase
-import com.example.practicaparacompose1.domain.useCases.DeleteLibroUseCase
-import com.example.practicaparacompose1.domain.useCases.DeletePersonaUseCase
+import com.example.practicaparacompose1.domain.useCases.libroUseCases.AddLibroUseCase
+import com.example.practicaparacompose1.domain.useCases.personaUseCases.CargarPersonasUseCase
+import com.example.practicaparacompose1.domain.useCases.libroUseCases.ChangeLeidoUseCase
+import com.example.practicaparacompose1.domain.useCases.libroUseCases.DeleteLibroUseCase
+import com.example.practicaparacompose1.domain.useCases.personaUseCases.DeletePersonaUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
