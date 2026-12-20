@@ -5,9 +5,8 @@ package org.example.springito.ui.interceptors;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import org.example.springito.domain.usecases.auth.IsAdminUseCase;
+
 import org.example.springito.domain.usecases.auth.IsAuthenticatedUseCase;
-import org.example.springito.domain.usecases.auth.LoginUseCase;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
@@ -20,37 +19,28 @@ import java.util.Map;
 public class AuthInterceptor implements HandlerInterceptor {
 
     private final IsAuthenticatedUseCase isAuthenticatedUseCase;
-    private final IsAdminUseCase isAdminUseCase;
     private final ObjectMapper objectMapper;
 
-    public AuthInterceptor(LoginUseCase loginUseCase, IsAuthenticatedUseCase isAuthenticatedUseCase, IsAdminUseCase isAdminUseCase, ObjectMapper objectMapper) {
+    public AuthInterceptor(IsAuthenticatedUseCase isAuthenticatedUseCase, ObjectMapper objectMapper) {
         this.isAuthenticatedUseCase = isAuthenticatedUseCase;
-        this.isAdminUseCase = isAdminUseCase;
         this.objectMapper = objectMapper;
     }
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+
         if (!(handler instanceof HandlerMethod handlerMethod)) {
             return true;
         }
-        request.getHeader("Authorization");
-
-        request.setAttribute("rol","admin");
-
-
 
         RequiresAuth requiresAuth = handlerMethod.getMethodAnnotation(RequiresAuth.class);
-
+        if (requiresAuth == null) {
+            requiresAuth = handlerMethod.getBeanType().getAnnotation(RequiresAuth.class);
+        }
         // Si tiene anotación @RequiresAuth, usarla
         if (requiresAuth != null) {
             if (!isAuthenticatedUseCase.isAuthenticated(request.getSession())) {
                 sendJsonError(response, HttpStatus.UNAUTHORIZED, "Debe iniciar sesión");
-                return false;
-            }
-
-            if (requiresAuth.admin() && !isAdminUseCase.isAdmin(request.getSession())) {
-                sendJsonError(response, HttpStatus.FORBIDDEN, "Acceso denegado");
                 return false;
             }
         }

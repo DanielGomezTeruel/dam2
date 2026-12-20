@@ -3,6 +3,9 @@ package org.example.springito.ui.controllers;
 
 import org.example.springito.data.UsuarioRepository;
 import org.example.springito.data.mappers.UsuarioMapper;
+import org.example.springito.domain.model.Usuario;
+import org.example.springito.domain.usecases.auth.FindByCodigoActivacionUseCase;
+import org.example.springito.domain.usecases.auth.RegisterUseCase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -10,31 +13,32 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.Optional;
+
 @Controller
 @RequestMapping("/activar")
 public class ActivacionController {
 
-    private final UsuarioRepository usuarioRepository;
-    private final UsuarioMapper usuarioMapper;
+    private final FindByCodigoActivacionUseCase findByCodigoActivacion;
+    private final RegisterUseCase registerUseCase;
 
-    @Autowired
-    public ActivacionController(UsuarioRepository usuarioRepository, UsuarioMapper usuarioMapper) {
-        this.usuarioRepository = usuarioRepository;
-        this.usuarioMapper = usuarioMapper;
+    public ActivacionController(FindByCodigoActivacionUseCase findByCodigoActivacion, RegisterUseCase registerUseCase) {
+        this.findByCodigoActivacion = findByCodigoActivacion;
+        this.registerUseCase = registerUseCase;
     }
+
 
     @GetMapping
     public String activar(@RequestParam String codigo, Model model) {
 
-        var optUser = usuarioRepository.findByCodigoActivacion(codigo);
+        Optional<Usuario> optUser = findByCodigoActivacion.findByCodigoActivacion(codigo);
 
         if (optUser.isEmpty()) {
             model.addAttribute("error", "no seas listillo");
             return "error";
         }
-        var usuario = usuarioMapper.toModel(optUser.get()).withActivado(true);
 
-        usuarioRepository.save(usuarioMapper.toEntity(usuario));
+        registerUseCase.registerUsuario(optUser.get().withActivado(true));
 
 
         model.addAttribute("codigo", "usuario activado");

@@ -32,7 +32,6 @@ public class SendCodeUseCase {
             mailSender.send(mensaje);
         } catch (Exception e) {
             log.error("Error al enviar correo a {}", destinatario, e);
-            System.err.println("Error al enviar correo: " + e.getMessage());
         }
     }
 

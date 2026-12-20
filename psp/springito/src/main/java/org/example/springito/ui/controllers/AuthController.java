@@ -29,17 +29,15 @@ public class AuthController {
     private final RegisterUseCase registerUseCase;
     private final UserExistsByUsernameUseCase userExistsByUsernameUseCase;
     private final PasswordEncoder encoder;
-    private final UsuarioMapper usuarioMapper;
     private static final Logger log = LoggerFactory.getLogger(AuthController.class);
     private final SendCodeUseCase sendCodeUseCase;
 
 
-    public AuthController(LoginUseCase loginUseCase, RegisterUseCase registerUseCase, UserExistsByUsernameUseCase userExistsByUsernameUseCase, PasswordEncoder encoder, UsuarioMapper usuarioMapper, SendCodeUseCase sendCodeUseCase) {
+    public AuthController(LoginUseCase loginUseCase, RegisterUseCase registerUseCase, UserExistsByUsernameUseCase userExistsByUsernameUseCase, PasswordEncoder encoder, SendCodeUseCase sendCodeUseCase) {
         this.loginUseCase = loginUseCase;
         this.registerUseCase = registerUseCase;
         this.userExistsByUsernameUseCase = userExistsByUsernameUseCase;
         this.encoder = encoder;
-        this.usuarioMapper = usuarioMapper;
         this.sendCodeUseCase = sendCodeUseCase;
     }
 
@@ -79,7 +77,7 @@ public class AuthController {
 
         sendCodeUseCase.enviarEmailActivacion(nuevoUsuario.email(), nuevoUsuario.name(), nuevoUsuario.codigoActivacion());
 
-        Usuario usuarioGuardado = usuarioMapper.toModel(registerUseCase.registerUsuario(usuarioMapper.toEntity(nuevoUsuario)));
+        Usuario usuarioGuardado = registerUseCase.registerUsuario(nuevoUsuario);
 
         return new ResponseEntity<>(usuarioGuardado,HttpStatus.CREATED);
     }
