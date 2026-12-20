@@ -22,7 +22,6 @@ public class DataLoader {
         return args -> {
             if (repo.count() == 0) {
 
-
                 repo.save(CosaEntity.builder()
                         .nombre("cosa1")
                         .nombreHash(encoder.encode("cosa1"))
