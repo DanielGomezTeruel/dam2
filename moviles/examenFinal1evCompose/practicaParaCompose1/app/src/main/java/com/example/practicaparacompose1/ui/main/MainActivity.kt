@@ -36,9 +36,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.practicaparacompose1.R
 import com.example.practicaparacompose1.domain.model.examenModels.Libro
 import com.example.practicaparacompose1.domain.model.examenModels.Persona
+import com.example.practicaparacompose1.ui.common.DeviceConfiguration
 import com.example.practicaparacompose1.ui.common.FormularioLibro
 import com.example.practicaparacompose1.ui.common.RecyclerLibros
 import com.example.practicaparacompose1.ui.common.RecyclerPersonas
+import com.example.practicaparacompose1.ui.common.currentDeviceConfiguration
 import com.example.practicaparacompose1.ui.theme.AppTheme
 import com.example.practicaparacompose1.ui.theme.primaryDark
 import com.example.practicaparacompose1.ui.theme.primaryLight
@@ -92,6 +94,43 @@ fun MainPantalla(
 
 @Composable
 fun MainPantallaContent(
+    state: MainState,
+    snackbarHostState: SnackbarHostState,
+    onDeletePersona: () -> Unit,
+    onDeleteLibro: (Libro) -> Unit,
+    onSelectPersona: (Persona) -> Unit,
+    onSelectLibro: (Libro) -> Unit,
+    onChangeLibro: (Libro) -> Unit,
+    onAddLibro: () -> Unit,
+    onChangeLeido: (Libro, Boolean) -> Unit,
+) {
+    when (currentDeviceConfiguration()) {
+        DeviceConfiguration.MOBILE_PORTRAIT -> {
+            MainPantallaContentMobilePortrait(
+                state = state,
+                snackbarHostState = snackbarHostState,
+                onDeletePersona = onDeletePersona,
+                onDeleteLibro = onDeleteLibro,
+                onSelectPersona = onSelectPersona,
+                onSelectLibro = onSelectLibro,
+                onChangeLibro = onChangeLibro,
+                onAddLibro = onAddLibro,
+                onChangeLeido = onChangeLeido,
+            )
+        }
+        DeviceConfiguration.MOBILE_LANDSCAPE -> {
+            // Diseño horizontal compacto
+        }
+        DeviceConfiguration.TABLET_PORTRAIT,
+        DeviceConfiguration.TABLET_LANDSCAPE,
+        DeviceConfiguration.DESKTOP -> {
+            // Diseño expandido de varias columnas
+        }
+    }
+}
+
+@Composable
+fun MainPantallaContentMobilePortrait(
     state: MainState,
     snackbarHostState: SnackbarHostState,
     onDeletePersona: () -> Unit,

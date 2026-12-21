@@ -6,7 +6,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +17,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextLayoutInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -36,8 +37,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.testrest.ui.common.RecyclerCosas
 import com.example.testrest.R
 import com.example.testrest.domain.model.Cosa
+import com.example.testrest.ui.common.DeviceConfiguration
+import com.example.testrest.ui.common.currentDeviceConfiguration
 import com.example.testrest.ui.theme.AppTheme
-import com.example.testrest.ui.theme.primaryDark
 import com.example.testrest.ui.theme.primaryLight
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -77,6 +79,9 @@ fun MainPantalla(
         state = state,
         snackbarHostState = snackbarHostState,
         onSelectCosa = viewModel::onSelectCosa,
+        onChangeUsername = viewModel::handleChangeUsername,
+        onChangePassword = viewModel::handleChangePassword,
+        login = viewModel::login,
     )
 
 }
@@ -86,6 +91,43 @@ fun MainPantallaContent(
     state: MainState,
     snackbarHostState: SnackbarHostState,
     onSelectCosa: (Cosa) -> Unit,
+    onChangeUsername: (String) -> Unit,
+    onChangePassword: (String) -> Unit,
+    login: () -> Unit,
+) {
+    when (currentDeviceConfiguration()) {
+        DeviceConfiguration.MOBILE_PORTRAIT -> {
+            MainPantallaContentMobilePortrait(
+                state = state,
+                snackbarHostState = snackbarHostState,
+                onSelectCosa = onSelectCosa,
+                onChangeUsername = onChangeUsername,
+                onChangePassword = onChangePassword,
+                login = login,
+            )
+        }
+        DeviceConfiguration.MOBILE_LANDSCAPE -> {
+            // Diseño horizontal compacto
+        }
+        DeviceConfiguration.TABLET_PORTRAIT,
+        DeviceConfiguration.TABLET_LANDSCAPE,
+        DeviceConfiguration.DESKTOP -> {
+            // Diseño expandido de varias columnas
+        }
+    }
+
+}
+
+
+
+@Composable
+fun MainPantallaContentMobilePortrait(
+    state: MainState,
+    snackbarHostState: SnackbarHostState,
+    onSelectCosa: (Cosa) -> Unit,
+    onChangeUsername: (String) -> Unit,
+    onChangePassword: (String) -> Unit,
+    login: () -> Unit,
 ) {
 
     Scaffold(
@@ -97,7 +139,7 @@ fun MainPantallaContent(
         Column(modifier = Modifier.padding(innerPadding)) {
             Row(
                 modifier = Modifier
-                    .weight(0.1F)
+                    .weight(0.15F)
                     .fillMaxWidth()
                     .background(primaryLight),
                 verticalAlignment = Alignment.CenterVertically,
@@ -122,7 +164,7 @@ fun MainPantallaContent(
             }
 
             Row(
-                modifier = Modifier.weight(0.40F),
+                modifier = Modifier.weight(0.50F),
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row() {
@@ -134,6 +176,30 @@ fun MainPantallaContent(
                         onSelectCosa = onSelectCosa
                     )
                 }
+            }
+            Row(
+                modifier = Modifier.weight(0.35F),
+            ){
+                Column() {
+                    TextField(
+                        value = state.username ?: "Username",
+                        onValueChange = { onChangeUsername(it) }
+                    )
+
+                    TextField(
+                        value = state.password ?: "password",
+                        onValueChange = { onChangePassword(it) }
+                    )
+                    Button(
+                        onClick = {
+                            login()
+                        }
+                    ) {
+                        Text("Login")
+                    }
+                }
+
+
             }
 
         }
@@ -149,6 +215,9 @@ fun MainPantallaPreview() {
             state = MainState(),
             snackbarHostState = SnackbarHostState(),
             onSelectCosa = {},
+            onChangeUsername = {},
+            onChangePassword = {},
+            login = {}
         )
     }
 }

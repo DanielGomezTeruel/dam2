@@ -11,6 +11,10 @@ data class MainState(
 
     val cosaSeleccionada : Cosa? = null,
 
+    val username: String? = null,
+
+    val password: String? = null,
+
     val error: String? = null,
 
     )
