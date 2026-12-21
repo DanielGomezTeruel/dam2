@@ -1,5 +1,7 @@
 package com.example.practicaparacompose1.data.commons
 
+import com.example.primeraapp.data.commons.DataConstantes
+
 object ErrorHandler {
     fun getErrorMessage(code: Int, defaultMessage: String = DataConstantes.DEFAULT_ERROR_MESSAGE): String {
         return when (code) {
